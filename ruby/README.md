@@ -1,6 +1,6 @@
 # Fortune Cookie Generator API - Ruby Gem
 
-Fortune Cookie Generator creates authentic fortune cookie messages including wisdom, predictions, advice, humor, and motivational quotes.
+Fortune Cookie Generator creates authentic fortune cookie messages including wisdom, predictions, advice, humor, and motivational quotes. For entertainment purposes only.
 
 ## Installation
 
@@ -35,7 +35,7 @@ require 'apiverve_fortunecookie'
 client = APIVerve::Fortunecookie::Client.new(api_key: "YOUR_API_KEY")
 
 # Make a request
-response = client.execute
+response = client.execute({ type: "humor" })
 
 # Print the response
 puts response
@@ -46,7 +46,7 @@ puts response
 
 ```ruby
 begin
-  response = client.execute({  })
+  response = client.execute({ type: "humor" })
   puts response["data"]
 rescue APIVerve::Fortunecookie::ValidationError => e
   puts "Validation error: #{e.errors.join(', ')}"

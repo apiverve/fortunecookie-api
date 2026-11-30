@@ -10,7 +10,7 @@ module APIVerve
     #
     # @example Basic usage
     #   client = APIVerve::Fortunecookie::Client.new(api_key: "your_api_key")
-    #   response = client.execute({})
+    #   response = client.execute({ type: "humor" })
     #   puts response
     #
     # @see https://apiverve.com/marketplace/fortunecookie?utm_source=ruby&utm_medium=referral&utm_content=readme
@@ -19,7 +19,7 @@ module APIVerve
       DEFAULT_TIMEOUT = 30
 
       # Validation rules for parameters
-      VALIDATION_RULES = {}
+      VALIDATION_RULES = { 'type' => { type: 'string', required: false } }
 
       # Format validation patterns
       FORMAT_PATTERNS = {
