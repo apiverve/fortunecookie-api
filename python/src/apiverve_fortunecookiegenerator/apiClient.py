@@ -23,7 +23,9 @@ class ValidationError(FortunecookieAPIClientError):
 
 class FortunecookieAPIClient:
     # Validation rules for parameters (generated from schema)
-    VALIDATION_RULES = {}
+    VALIDATION_RULES = {
+        "type": {"type": "string", "required": False}
+    }
 
     # Format validation patterns
     FORMAT_PATTERNS = {

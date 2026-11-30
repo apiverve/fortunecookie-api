@@ -1,7 +1,7 @@
 Fortune Cookie Generator API
 ============
 
-Fortune Cookie Generator creates authentic fortune cookie messages including wisdom, predictions, advice, humor, and motivational quotes.
+Fortune Cookie Generator creates authentic fortune cookie messages including wisdom, predictions, advice, humor, and motivational quotes. For entertainment purposes only.
 
 
 [![PyPI version](https://img.shields.io/pypi/v/apiverve-fortunecookiegenerator.svg)](https://pypi.org/project/apiverve-fortunecookiegenerator/)
@@ -43,11 +43,11 @@ from apiverve_fortunecookiegenerator.apiClient import FortunecookieAPIClient
 # Initialize the client with your APIVerve API key
 api = FortunecookieAPIClient("[YOUR_API_KEY]")
 
-# This API does not require a Query
+query = { "type": "humor" }
 
 try:
     # Make the API call
-    result = api.execute()
+    result = api.execute(query)
 
     # Print the result
     print(result)
@@ -81,14 +81,14 @@ Using the API client, you can perform requests to the API.
 ###### Define Query
 
 ```python
-# This API does not require a Query
+query = { "type": "humor" }
 ```
 
 ###### Simple Request
 
 ```python
 # Make a request to the API
-result = api.execute()
+result = api.execute(query)
 
 # Print the result
 print(result)
@@ -120,10 +120,10 @@ from apiverve_fortunecookiegenerator.apiClient import FortunecookieAPIClient, Fo
 
 api = FortunecookieAPIClient("[YOUR_API_KEY]")
 
-# This API does not require a Query
+query = { "type": "humor" }
 
 try:
-    result = api.execute()
+    result = api.execute(query)
     print("Success!")
     print(result)
 except FortunecookieAPIClientError as e:
@@ -141,10 +141,10 @@ from apiverve_fortunecookiegenerator.apiClient import FortunecookieAPIClient, Fo
 
 api = FortunecookieAPIClient("[YOUR_API_KEY]")
 
-# This API does not require a Query
+query = { "type": "humor" }
 
 try:
-    result = api.execute()
+    result = api.execute(query)
 
     # Check for successful response
     if result.get('status') == 'success':
@@ -175,12 +175,12 @@ The client supports the context manager protocol for automatic resource cleanup:
 ```python
 from apiverve_fortunecookiegenerator.apiClient import FortunecookieAPIClient, FortunecookieAPIClientError
 
-# This API does not require a Query
+query = { "type": "humor" }
 
 # Using context manager ensures proper cleanup
 with FortunecookieAPIClient("[YOUR_API_KEY]") as api:
     try:
-        result = api.execute()
+        result = api.execute(query)
         print(result)
     except FortunecookieAPIClientError as e:
         print(f"Error: {e.message}")
@@ -201,10 +201,10 @@ from apiverve_fortunecookiegenerator.apiClient import FortunecookieAPIClient
 # Enable debug mode
 api = FortunecookieAPIClient("[YOUR_API_KEY]", debug=True)
 
-# This API does not require a Query
+query = { "type": "humor" }
 
 # Debug information will be printed to console
-result = api.execute()
+result = api.execute(query)
 ```
 
 ### Manual Session Management
@@ -216,10 +216,10 @@ from apiverve_fortunecookiegenerator.apiClient import FortunecookieAPIClient
 
 api = FortunecookieAPIClient("[YOUR_API_KEY]")
 
-# This API does not require a Query
+query = { "type": "humor" }
 
 try:
-    result = api.execute()
+    result = api.execute(query)
     print(result)
 finally:
     # Manually close the session when done
