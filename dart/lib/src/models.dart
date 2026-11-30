@@ -69,3 +69,15 @@ class FortunecookieData {
       type: json['type'],
     );
 }
+
+class FortunecookieRequest {
+  String? type;
+
+  FortunecookieRequest({
+    this.type,
+  });
+
+  Map<String, dynamic> toJson() => {
+      if (type != null) 'type': type,
+    };
+}

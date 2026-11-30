@@ -1,6 +1,6 @@
 # Fortune Cookie Generator API - Dart/Flutter Client
 
-Fortune Cookie Generator creates authentic fortune cookie messages including wisdom, predictions, advice, humor, and motivational quotes.
+Fortune Cookie Generator creates authentic fortune cookie messages including wisdom, predictions, advice, humor, and motivational quotes. For entertainment purposes only.
 
 [![pub package](https://img.shields.io/pub/v/apiverve_fortunecookie.svg)](https://pub.dev/packages/apiverve_fortunecookie)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -13,7 +13,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  apiverve_fortunecookie: ^1.2.6
+  apiverve_fortunecookie: ^1.2.7
 ```
 
 Then run:
@@ -33,8 +33,10 @@ void main() async {
   final client = FortunecookieClient('YOUR_API_KEY');
 
   try {
-    final response = await client.execute();
-    
+    final response = await client.execute({
+      'type': 'humor'
+    });
+
     print('Status: ${response.status}');
     print('Data: ${response.data}');
   } catch (e) {

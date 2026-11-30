@@ -49,14 +49,16 @@ final _formatPatterns = {
 /// For more information, visit: https://apiverve.com/marketplace/fortunecookie?utm_source=dart&utm_medium=referral&utm_content=readme
 ///
 /// Parameters:
-
+/// * [type] - Optional fortune type: wisdom, prediction, advice, humor or motivational (case-insensitive); omitted or unrecognised picks a type at random
 class FortunecookieClient {
   final String apiKey;
   final String baseUrl;
   final http.Client _httpClient;
 
   /// Validation rules for parameters.
-  static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{};
+  static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{
+    'type': ValidationRule(type: 'string', required: false),
+  };
 
   FortunecookieClient(this.apiKey, {
     this.baseUrl = 'https://api.apiverve.com/v1/fortunecookie',
@@ -124,13 +126,17 @@ class FortunecookieClient {
   /// Execute a request to the Fortune Cookie Generator API.
   ///
   /// Parameters are validated before sending the request.
-  Future<FortunecookieResponse> execute() async {
+  Future<FortunecookieResponse> execute(Map<String, dynamic> params) async {
+    // Validate parameters
+    _validateParams(params);
     if (apiKey.isEmpty) {
       throw FortunecookieException('API key is required. Get your API key at: https://apiverve.com');
     }
 
     try {
-      final uri = Uri.parse(baseUrl);
+      final uri = Uri.parse(baseUrl).replace(
+        queryParameters: params.map((key, value) => MapEntry(key, value.toString())),
+      );
 
       final response = await _httpClient.get(
         uri,
