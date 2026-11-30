@@ -1,6 +1,6 @@
 # Fortune Cookie Generator API
 
-Fortune Cookie Generator creates authentic fortune cookie messages including wisdom, predictions, advice, humor, and motivational quotes.
+Fortune Cookie Generator creates authentic fortune cookie messages including wisdom, predictions, advice, humor, and motivational quotes. For entertainment purposes only.
 
 [![npm version](https://img.shields.io/npm/v/@apiverve/fortunecookie.svg)](https://www.npmjs.com/package/@apiverve/fortunecookie)
 
@@ -56,9 +56,11 @@ const api = new fortunecookieAPI({
 Using the API is simple. All you have to do is make a request. The API will return a response with the data you requested.
 
 ```javascript
-// This API does not require a Query
+var query = {
+  type: "humor"
+};
 
-api.execute(function (error, data) {
+api.execute(query, function (error, data) {
     if (error) {
         return console.error(error);
     } else {
@@ -74,7 +76,9 @@ api.execute(function (error, data) {
 You can also use promises to make requests. The API returns a promise that you can use to handle the response.
 
 ```javascript
-// This API does not require a Query
+var query = {
+  type: "humor"
+};
 
 api.execute(query)
     .then(data => {
@@ -93,7 +97,9 @@ You can also use async/await to make requests. The API returns a promise that yo
 
 ```javascript
 async function makeRequest() {
-    // This API does not require a Query
+    var query = {
+  type: "humor"
+};
 
     try {
         const data = await api.execute(query);

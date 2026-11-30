@@ -14,12 +14,14 @@ const api = new fortunecookieAPI({
 });
 
 // Example query
-// This API does not require a Query
+var query = {
+  type: "humor"
+};
 
 // Make the API request using callback
 console.log('Making request to Fortune Cookie Generator API...\n');
 
-api.execute(function (error, data) {
+api.execute(query, function (error, data) {
     if (error) {
         console.error('Error occurred:');
         if (error.error) {

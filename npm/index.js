@@ -30,7 +30,7 @@ class fortunecookieWrapper {
         this.baseURL = 'https://api.apiverve.com/v1/fortunecookie';
 
         // Validation rules for parameters (generated from schema)
-        this.validationRules = {};
+        this.validationRules = {"type":{"type":"string","required":false}};
     }
 
     /**
