@@ -1,6 +1,6 @@
 # [Fortune Cookie Generator API](https://apiverve.com/marketplace/fortunecookie?utm_source&#x3D;github&amp;utm_medium&#x3D;referral&amp;utm_content&#x3D;readme)
 
-Fortune Cookie Generator creates authentic fortune cookie messages including wisdom, predictions, advice, humor, and motivational quotes.
+Fortune Cookie Generator creates authentic fortune cookie messages including wisdom, predictions, advice, humor, and motivational quotes. For entertainment purposes only.
 
 The Fortune Cookie Generator API provides a simple, reliable way to integrate fortune cookie generator functionality into your applications. Built for developers who need production-ready fortune cookie generator capabilities without the complexity of building from scratch.
 
@@ -30,7 +30,11 @@ The Fortune Cookie Generator API provides a simple, reliable way to integrate fo
 ```javascript
 async function callFortuneCookieGeneratorAPI() {
     try {
-        const response = await fetch('https://api.apiverve.com/v1/fortunecookie', {
+        const params = new URLSearchParams({
+            type: 'humor'
+        });
+
+        const response = await fetch(`https://api.apiverve.com/v1/fortunecookie?${params}`, {
             method: 'GET',
             headers: {
                 'x-api-key': 'YOUR_API_KEY_HERE'
@@ -50,7 +54,7 @@ callFortuneCookieGeneratorAPI();
 ### Using cURL
 
 ```bash
-curl -X GET "https://api.apiverve.com/v1/fortunecookie" \
+curl -X GET "https://api.apiverve.com/v1/fortunecookie?type=humor" \
   -H "x-api-key: YOUR_API_KEY_HERE"
 ```
 

@@ -3,7 +3,8 @@ info:
   title: Fortune Cookie Generator
   description: >-
     Fortune Cookie Generator creates authentic fortune cookie messages including
-    wisdom, predictions, advice, humor, and motivational quotes.
+    wisdom, predictions, advice, humor, and motivational quotes. For
+    entertainment purposes only.
   termsOfService: https://apiverve.com/terms/
   contact:
     name: APIVerve Support
@@ -21,7 +22,17 @@ paths:
       summary: Fortune Cookie Generator
       description: Generate a random fortune cookie message
       operationId: fortunecookie
-      parameters: []
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            Optional fortune type: wisdom, prediction, advice, humor or
+            motivational (case-insensitive); omitted or unrecognised picks a
+            type at random
+          example: humor
       responses:
         '200':
           description: Successful Response
