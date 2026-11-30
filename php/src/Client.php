@@ -15,7 +15,7 @@ use APIVerve\Fortunecookie\Exceptions\ValidationException;
  * @example Basic usage
  * ```php
  * $client = new Client('your_api_key');
- * $response = $client->execute([]);
+ * $response = $client->execute(['type' => 'humor']);
  * print_r($response);
  * ```
  *
@@ -33,7 +33,9 @@ class Client
     /**
      * Validation rules for parameters
      */
-    private const VALIDATION_RULES = [];
+    private const VALIDATION_RULES = [
+        'type' => ['type' => 'string', 'required' => false]
+    ];
 
     /**
      * Format validation patterns

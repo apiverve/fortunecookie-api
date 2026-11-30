@@ -1,6 +1,6 @@
 # Fortune Cookie Generator API - PHP Package
 
-Fortune Cookie Generator creates authentic fortune cookie messages including wisdom, predictions, advice, humor, and motivational quotes.
+Fortune Cookie Generator creates authentic fortune cookie messages including wisdom, predictions, advice, humor, and motivational quotes. For entertainment purposes only.
 
 ## Installation
 
@@ -27,7 +27,7 @@ use APIVerve\Fortunecookie\Client;
 $client = new Client('YOUR_API_KEY');
 
 // Make a request
-$response = $client->execute();
+$response = $client->execute(['type' => 'humor']);
 
 // Print the response
 print_r($response);
@@ -42,7 +42,7 @@ use APIVerve\Fortunecookie\Exceptions\APIException;
 use APIVerve\Fortunecookie\Exceptions\ValidationException;
 
 try {
-    $response = $client->execute([]);
+    $response = $client->execute(['type' => 'humor']);
     print_r($response['data']);
 } catch (ValidationException $e) {
     echo "Validation error: " . implode(', ', $e->getErrors());
